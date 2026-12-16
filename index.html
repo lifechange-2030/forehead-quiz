@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<!-- 이마에 뭐게?: 폰을 이마에 대고 가족이 설명하는 단어를 맞히는 파티 게임 (기울여서 정답·패스) -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="이마에 뭐게?">
+<meta name="theme-color" content="#fff4dc">
+<title>이마에 뭐게?</title>
+<style>
+  :root {
+    --bg: #fff4dc;
+    --ink: #2b2350;
+    --soft: #6b6390;
+    --ok: #1fbf75;
+    --pass: #ff9f1a;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-weight: 700; touch-action: manipulation; -webkit-user-select: none; user-select: none;
+  }
+  button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+  .screen { display: none; min-height: 100%; }
+  .screen.on { display: block; }
+  .wrap {
+    max-width: 900px; margin: 0 auto;
+    padding: calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right))
+             calc(24px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+  }
+  .pill {
+    border-radius: 999px; padding: 14px 26px; font-size: 20px; font-weight: 800;
+    background: var(--ink); color: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.18);
+  }
+  .pill:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.18); }
+  .pill.light { background: #fff; color: var(--ink); }
+  .pill.danger { background: #ff4d4d; }
+
+  /* 홈 */
+  h1 { font-size: 40px; margin: 8px 0 0; letter-spacing: -1px; }
+  h1 span { display: inline-block; transform: rotate(-6deg); }
+  .sub { color: var(--soft); margin: 4px 0 18px; font-size: 16px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+  .label { font-size: 18px; margin-right: 4px; }
+  .chip {
+    border-radius: 999px; padding: 10px 18px; font-size: 18px; background: #fff;
+    border: 3px solid #e6dcc4;
+  }
+  .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .deck {
+    position: relative; border-radius: 24px; padding: 16px 12px 14px; color: #fff; text-align: center;
+    box-shadow: 0 5px 0 rgba(0,0,0,.15); min-height: 140px;
+  }
+  .deck:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.15); }
+  .deck .emo { font-size: 46px; line-height: 1.1; }
+  .deck .nm { font-size: 22px; margin-top: 6px; text-shadow: 0 2px 0 rgba(0,0,0,.15); }
+  .deck .en { font-size: 13px; opacity: .9; }
+  .deck .cnt { font-size: 12px; opacity: .85; margin-top: 2px; }
+  .deck .edit {
+    position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,.3); color: #fff; font-size: 18px;
+  }
+  .deck.add { background: #fff; color: var(--ink); border: 3px dashed #cfc3a6; box-shadow: none; }
+  .opts { margin-top: 22px; font-size: 16px; color: var(--soft); line-height: 1.6; }
+  .opts label { display: flex; gap: 10px; align-items: center; color: var(--ink); font-size: 18px; }
+  .opts input[type=checkbox] { width: 24px; height: 24px; }
+
+  /* 가족 덱 편집 */
+  .field { display: block; width: 100%; font: inherit; font-size: 20px; padding: 12px 14px; border-radius: 16px;
+           border: 3px solid #e6dcc4; background: #fff; color: var(--ink); margin: 6px 0 14px;
+           -webkit-user-select: text; user-select: text; }
+  textarea.field { height: 46vh; min-height: 200px; resize: vertical; font-weight: 600; line-height: 1.5; }
+  .hint { color: var(--soft); font-size: 15px; font-weight: 600; }
+
+  /* 준비 화면 */
+  #ready .wrap { text-align: center; }
+  .big-emo { font-size: 64px; margin-top: 6px; }
+  .how { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 18px 0; }
+  .how div { background: #fff; border-radius: 20px; padding: 14px 18px; font-size: 18px; min-width: 220px; }
+  .how b { display: block; font-size: 26px; }
+  .how .g b { color: var(--ok); } .how .o b { color: var(--pass); }
+  .msg { color: #d93b3b; min-height: 1.4em; font-size: 16px; }
+
+  /* 게임 화면 */
+  #play { position: fixed; inset: 0; color: #fff; overflow: hidden; }
+  #play.on { display: flex; flex-direction: column; }
+  .bar {
+    display: flex; justify-content: space-between; align-items: center; font-size: 26px;
+    padding: calc(8px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) 0 calc(18px + env(safe-area-inset-left));
+    text-shadow: 0 2px 0 rgba(0,0,0,.15);
+  }
+  .bar .time.low { color: #fff200; }
+  .stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+           padding: 0 calc(20px + env(safe-area-inset-right)) 0 calc(20px + env(safe-area-inset-left)); text-align: center; }
+  #word { font-size: 18vh; line-height: 1.1; font-weight: 900; white-space: nowrap; text-shadow: 0 4px 0 rgba(0,0,0,.18); }
+  #wordEn { font-size: 8vh; margin-top: 2vh; opacity: .92; white-space: nowrap; }
+  .tapguide { display: flex; justify-content: space-between; font-size: 15px; opacity: .8;
+              padding: 0 calc(18px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left)); }
+  #flash { position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+           font-size: 22vh; font-weight: 900; color: #fff; text-shadow: 0 5px 0 rgba(0,0,0,.18); }
+  #flash.ok { display: flex; background: var(--ok); }
+  #flash.pass { display: flex; background: var(--pass); }
+  #flash.cd { display: flex; background: inherit; font-size: 40vh; }
+  #flash.end { display: flex; background: #ff4d4d; }
+  #rotate { position: absolute; inset: 0; display: none; background: var(--ink); color: #fff;
+            align-items: center; justify-content: center; text-align: center; font-size: 28px; padding: 30px; }
+  @media (orientation: portrait) { #play.on #rotate { display: flex; } }
+
+  /* 결과 화면 */
+  #result .wrap { text-align: center; }
+  .score { font-size: 72px; font-weight: 900; line-height: 1; margin: 6px 0 2px; }
+  .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; margin: 18px 0; }
+  @media (max-width: 560px) { .lists { grid-template-columns: 1fr; } }
+  .lists section { background: #fff; border-radius: 22px; padding: 14px; }
+  .lists h3 { margin: 0 0 10px; font-size: 20px; }
+  .lists ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .lists li { border-radius: 14px; padding: 8px 12px; font-size: 18px; }
+  .lists li small { display: block; font-size: 12px; font-weight: 600; opacity: .8; }
+  .lists .okl li { background: #dcf7e9; color: #0d7a48; }
+  .lists .passl li { background: #f1edf7; color: var(--soft); }
+  .empty { color: var(--soft); font-weight: 600; }
+
+  /* 가로로 든 폰처럼 키가 낮은 화면: 준비·결과 화면을 한눈에 보이게 줄임 */
+  @media (max-height: 500px) {
+    .big-emo { font-size: 36px; margin-top: 0; }
+    #ready h1, #result h1 { font-size: 28px; }
+    .how { margin: 8px 0; }
+    .how div { padding: 8px 14px; font-size: 16px; }
+    .how b { font-size: 22px; }
+    .score { font-size: 44px; }
+    .lists { margin: 10px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 홈: 시간·덱 고르기 -->
+<div id="home" class="screen on"><div class="wrap">
+  <h1><span>🤔</span> 이마에 뭐게?</h1>
+  <p class="sub">폰을 이마에 대고, 가족이 설명하는 단어를 맞혀 봐요!</p>
+  <div class="row" id="times"><span class="label">⏱ 한 판</span></div>
+  <div class="grid" id="decks"></div>
+  <div class="opts">
+    <label><input type="checkbox" id="flip"> 정답·패스 방향 바꾸기</label>
+    아이폰은 제어 센터에서 <b>화면 세로 고정을 꺼야</b> 가로로 돌아가요.<br>
+    Safari·Chrome 공유 버튼 → <b>홈 화면에 추가</b>하면 전체 화면으로 할 수 있어요.
+  </div>
+</div></div>
+
+<!-- 가족 덱 만들기·고치기 -->
+<div id="editor" class="screen"><div class="wrap">
+  <h1 id="edTitle">🏠 가족 덱 만들기</h1>
+  <label class="hint">덱 이름</label>
+  <input class="field" id="edName" maxlength="20" placeholder="예: 우리 가족">
+  <label class="hint">단어 (한 줄에 하나, 영어는 <b>한글 / English</b>처럼 덧붙여요)</label>
+  <textarea class="field" id="edWords" placeholder="할머니&#10;우리 집 강아지 / Our Dog&#10;제주도 / Jeju Island"></textarea>
+  <p class="msg" id="edMsg"></p>
+  <div class="row">
+    <button class="pill" id="edSave">저장</button>
+    <button class="pill light" id="edCancel">취소</button>
+    <button class="pill danger" id="edDelete">덱 지우기</button>
+  </div>
+</div></div>
+
+<!-- 준비 화면 -->
+<div id="ready" class="screen"><div class="wrap">
+  <div class="big-emo" id="rdEmo"></div>
+  <h1 id="rdName"></h1>
+  <p class="sub">폰을 <b>가로</b>로 들고 <b>화면이 가족 쪽</b>을 보게 이마에 대요.</p>
+  <div class="how">
+    <div class="g"><b>⭕ 정답</b><span id="howOk"></span></div>
+    <div class="o"><b>⏭ 패스</b><span id="howPass"></span></div>
+  </div>
+  <p class="msg" id="rdMsg"></p>
+  <div class="row" style="justify-content:center">
+    <button class="pill" id="rdStart" style="font-size:26px;padding:18px 46px">시작!</button>
+    <button class="pill light" id="rdBack">← 덱 고르기</button>
+  </div>
+</div></div>
+
+<!-- 게임 화면 -->
+<div id="play" class="screen">
+  <div class="bar"><span id="score">⭕ 0</span><span class="time" id="time">60</span></div>
+  <div class="stage"><div id="word"></div><div id="wordEn"></div></div>
+  <div class="tapguide"><span>← 여기 누르면 패스</span><span>여기 누르면 정답 →</span></div>
+  <div id="flash"></div>
+  <div id="rotate">📱↻<br>폰을 가로로 돌려 주세요</div>
+</div>
+
+<!-- 결과 화면 -->
+<div id="result" class="screen"><div class="wrap">
+  <div class="big-emo" id="rsEmo"></div>
+  <div class="score" id="rsScore"></div>
+  <p class="sub" id="rsSub"></p>
+  <div class="lists">
+    <section class="okl"><h3>⭕ 맞힌 단어</h3><ul id="rsOk"></ul></section>
+    <section class="passl"><h3>⏭ 패스한 단어</h3><ul id="rsPass"></ul></section>
+  </div>
+  <div class="row" style="justify-content:center">
+    <button class="pill" id="rsAgain">한 판 더!</button>
+    <button class="pill light" id="rsHome">덱 고르기</button>
+  </div>
+</div></div>
+
+<script src="decks.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const TIMES = [60, 90, 120];
+const TILT_ON = 0.6;   // 이 값을 넘게 기울이면 판정 (약 37°)
+const TILT_OFF = 0.3;  // 이 안으로 돌아와야 다음 판정
+
+// ---------- 저장 ----------
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('fq.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { localStorage.setItem('fq.' + k, JSON.stringify(v)); }
+};
+let seconds = store.get('time', 60);
+let customDecks = store.get('custom', []);
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  window.scrollTo(0, 0);
+}
+function parseWord(s) {
+  const i = s.indexOf('/');
+  return i < 0 ? { ko: s.trim(), en: '' } : { ko: s.slice(0, i).trim(), en: s.slice(i + 1).trim() };
+}
+function esc(s) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+// ---------- 홈 ----------
+function renderHome() {
+  $('times').querySelectorAll('.chip').forEach(c => c.remove());
+  TIMES.forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (t === seconds ? ' on' : '');
+    b.textContent = t + '초';
+    b.onclick = () => { seconds = t; store.set('time', t); renderHome(); };
+    $('times').appendChild(b);
+  });
+  const g = $('decks');
+  g.innerHTML = '';
+  const all = DECKS.concat(customDecks.map(d => ({ ...d, emoji: '🏠', color: '#2bb3c0', en: 'Family', custom: true })));
+  all.forEach(d => {
+    const b = document.createElement('button');
+    b.className = 'deck';
+    b.style.background = d.color;
+    b.innerHTML = `<div class="emo">${d.emoji}</div><div class="nm">${esc(d.name)}</div>
+      <div class="en">${esc(d.en)}</div><div class="cnt">${d.words.length}개</div>`;
+    b.onclick = () => openReady(d);
+    if (d.custom) {
+      const e = document.createElement('button');
+      e.className = 'edit'; e.textContent = '✏️'; e.setAttribute('aria-label', '덱 고치기');
+      e.onclick = ev => { ev.stopPropagation(); openEditor(d.id); };
+      b.appendChild(e);
+    }
+    g.appendChild(b);
+  });
+  const add = document.createElement('button');
+  add.className = 'deck add';
+  add.innerHTML = '<div class="emo">➕</div><div class="nm" style="text-shadow:none">가족 덱</div><div class="en">만들기</div>';
+  add.onclick = () => openEditor(null);
+  g.appendChild(add);
+  $('flip').checked = store.get('flip', false);
+}
+$('flip').onchange = e => store.set('flip', e.target.checked);
+
+// ---------- 가족 덱 편집 ----------
+let editingId = null;
+function openEditor(id) {
+  editingId = id;
+  const d = customDecks.find(x => x.id === id);
+  $('edTitle').textContent = d ? '🏠 가족 덱 고치기' : '🏠 가족 덱 만들기';
+  $('edName').value = d ? d.name : '';
+  $('edWords').value = d ? d.words.map(w => w.replace('/', ' / ')).join('\n') : '';
+  $('edDelete').style.display = d ? '' : 'none';
+  $('edMsg').textContent = '';
+  show('editor');
+}
+$('edSave').onclick = () => {
+  const name = $('edName').value.trim();
+  const words = $('edWords').value.split('\n').map(l => l.trim()).filter(Boolean)
+    .map(l => { const w = parseWord(l); return w.en ? w.ko + '/' + w.en : w.ko; });
+  if (!name) { $('edMsg').textContent = '덱 이름을 적어 주세요.'; return; }
+  if (words.length < 5) { $('edMsg').textContent = '단어를 5개 이상 적어 주세요.'; return; }
+  const d = customDecks.find(x => x.id === editingId);
+  if (d) { d.name = name; d.words = words; delete orders[d.id]; }
+  else customDecks.push({ id: 'c' + Date.now(), name, words });
+  store.set('custom', customDecks);
+  renderHome(); show('home');
+};
+$('edCancel').onclick = () => show('home');
+$('edDelete').onclick = () => {
+  if (!confirm('이 덱을 지울까요?')) return;
+  customDecks = customDecks.filter(x => x.id !== editingId);
+  store.set('custom', customDecks);
+  renderHome(); show('home');
+};
+
+// ---------- 소리 (진동 대신) ----------
+let actx = null;
+function unlockAudio() {
+  if (!actx) { const C = window.AudioContext || window.webkitAudioContext; if (C) actx = new C(); }
+  if (actx && actx.state === 'suspended') actx.resume();
+}
+function beep(freq, dur, when = 0, type = 'sine', vol = 0.3) {
+  if (!actx) return;
+  const t = actx.currentTime + when, o = actx.createOscillator(), g = actx.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur);
+}
+const sfx = {
+  ok() { beep(784, 0.12); beep(1047, 0.25, 0.1); },
+  pass() { beep(330, 0.25, 0, 'triangle', 0.35); },
+  tick() { beep(1200, 0.06, 0, 'square', 0.12); },
+  go() { beep(880, 0.3); },
+  end() { beep(440, 0.2, 0, 'sawtooth', 0.2); beep(330, 0.5, 0.2, 'sawtooth', 0.2); }
+};
+
+// ---------- 화면 꺼짐 방지 ----------
+let wakeLock = null;
+async function lockScreen() {
+  try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
+}
+function unlockScreen() { if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; } }
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && game && !wakeLock) lockScreen();
+});
+
+// ---------- 기울기 ----------
+// 화면이 하늘을 보면 +1, 세워져 있으면 0, 바닥을 보면 -1 (context-notes.md 참고)
+let tiltArmed = false;
+window.addEventListener('deviceorientation', e => {
+  if (e.beta == null || e.gamma == null) return;
+  const r = Math.PI / 180;
+  onTilt(Math.cos(e.beta * r) * Math.cos(e.gamma * r));
+});
+function onTilt(z) {
+  if (!game || !game.live) { tiltArmed = Math.abs(z) < TILT_OFF; return; }
+  if (Math.abs(z) < TILT_OFF) { tiltArmed = true; return; }
+  if (!tiltArmed || Math.abs(z) < TILT_ON) return;
+  tiltArmed = false;
+  const down = z < 0;
+  answer(down !== store.get('flip', false));
+}
+async function askTiltPermission() {
+  const D = window.DeviceOrientationEvent;
+  if (D && typeof D.requestPermission === 'function') {
+    try { return (await D.requestPermission()) === 'granted'; } catch (e) { return false; }
+  }
+  return true;
+}
+
+// ---------- 준비 ----------
+let deck = null;
+function openReady(d) {
+  deck = d;
+  $('rdEmo').textContent = d.emoji;
+  $('rdName').textContent = d.name + ' · ' + seconds + '초';
+  const flip = store.get('flip', false);
+  $('howOk').textContent = flip ? '화면이 하늘 보게 젖히기' : '화면이 바닥 보게 숙이기';
+  $('howPass').textContent = flip ? '화면이 바닥 보게 숙이기' : '화면이 하늘 보게 젖히기';
+  $('rdMsg').textContent = '';
+  show('ready');
+}
+$('rdBack').onclick = () => show('home');
+$('rdStart').onclick = async () => {
+  const permP = askTiltPermission(); // 터치 직후 바로 불러야 아이폰이 권한 창을 띄움
+  unlockAudio();
+  const ok = await permP;
+  if (!ok) $('rdMsg').textContent = '기울기 권한이 없어요. 화면 왼쪽(패스)·오른쪽(정답)을 눌러서 해요.';
+  lockScreen();
+  startGame(ok ? 0 : 1500);
+};
+
+// ---------- 게임 ----------
+let game = null;
+const orders = {}; // 덱마다 섞은 순서를 이어서 써서 같은 단어가 덜 나오게 함
+function nextWord() {
+  let o = orders[deck.id];
+  if (!o || o.pos >= o.list.length) {
+    const list = deck.words.slice();
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+    o = orders[deck.id] = { list, pos: 0 };
+  }
+  return parseWord(o.list[o.pos++]);
+}
+function fitWord() {
+  const st = document.querySelector('.stage'), w = $('word'), en = $('wordEn');
+  w.style.fontSize = ''; en.style.fontSize = '';
+  const max = st.clientWidth - 10;
+  for (const el of [w, en]) {
+    let fs = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > max && fs > 16) { fs *= 0.92; el.style.fontSize = fs + 'px'; }
+  }
+}
+function showWord() {
+  game.word = nextWord();
+  $('word').textContent = game.word.ko;
+  $('wordEn').textContent = game.word.en;
+  fitWord();
+}
+function setFlash(cls, text) {
+  const f = $('flash'); f.className = cls; f.textContent = text;
+}
+function startGame(delay) {
+  game = { live: false, ok: [], pass: [], end: 0, word: null, timer: null };
+  $('play').style.background = deck.color;
+  $('score').textContent = '⭕ 0';
+  $('time').textContent = seconds; $('time').classList.remove('low');
+  $('word').textContent = ''; $('wordEn').textContent = '';
+  setTimeout(() => {
+    show('play');
+    let n = 3;
+    const step = () => {
+      if (!game) return;
+      if (n > 0) { setFlash('cd', n); sfx.tick(); n--; setTimeout(step, 900); return; }
+      setFlash('', ''); sfx.go();
+      showWord();
+      game.live = true;
+      game.end = performance.now() + seconds * 1000;
+      game.timer = setInterval(tickClock, 200);
+    };
+    step();
+  }, delay);
+}
+let lastSec = 0;
+function tickClock() {
+  const left = Math.max(0, Math.ceil((game.end - performance.now()) / 1000));
+  $('time').textContent = left;
+  $('time').classList.toggle('low', left <= 10);
+  if (left !== lastSec && left <= 5 && left > 0) sfx.tick();
+  lastSec = left;
+  if (left <= 0) finish();
+}
+function answer(correct) {
+  if (!game || !game.live || game.busy) return;
+  game.busy = true;
+  (correct ? game.ok : game.pass).push(game.word);
+  $('score').textContent = '⭕ ' + game.ok.length;
+  if (correct) { sfx.ok(); setFlash('ok', '정답! ⭕'); } else { sfx.pass(); setFlash('pass', '패스 ⏭'); }
+  setTimeout(() => {
+    if (!game || !game.live) return;
+    setFlash('', ''); showWord(); game.busy = false;
+  }, 700);
+}
+function finish() {
+  clearInterval(game.timer);
+  game.live = false;
+  sfx.end(); setFlash('end', '시간 끝! ⏰');
+  unlockScreen();
+  const g = game;
+  setTimeout(() => { setFlash('', ''); showResult(g); }, 1500);
+}
+$('play').addEventListener('pointerdown', e => {
+  if (!game || !game.live) return;
+  answer(e.clientX > window.innerWidth / 2);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') answer(true);
+  if (e.key === 'ArrowUp') answer(false);
+});
+
+// ---------- 결과 ----------
+function showResult(g) {
+  const n = g.ok.length;
+  $('rsEmo').textContent = n >= 10 ? '🏆' : n >= 5 ? '🎉' : '👏';
+  $('rsScore').textContent = n + '개 맞혔어요!';
+  $('rsSub').textContent = deck.name + ' · ' + seconds + '초 · 패스 ' + g.pass.length + '개';
+  const li = w => `<li>${esc(w.ko)}${w.en ? `<small>${esc(w.en)}</small>` : ''}</li>`;
+  $('rsOk').innerHTML = g.ok.length ? g.ok.map(li).join('') : '<span class="empty">다음엔 맞힐 수 있어요!</span>';
+  $('rsPass').innerHTML = g.pass.length ? g.pass.map(li).join('') : '<span class="empty">패스 없음! 대단해요</span>';
+  game = null;
+  show('result');
+}
+$('rsAgain').onclick = async () => {
+  const permP = askTiltPermission();
+  unlockAudio();
+  const ok = await permP;
+  lockScreen();
+  startGame(ok ? 0 : 1500);
+};
+$('rsHome').onclick = () => { renderHome(); show('home'); };
+
+renderHome();
+</script>
+</body>
+</html>
