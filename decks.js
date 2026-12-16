@@ -1,7 +1,7 @@
 // 기본 덱 7개의 단어 목록 (한 단어는 "한글/English" 형식)
 window.DECKS = [
   {
-    id: 'animals', name: '동물', en: 'Animals', emoji: '🐶', color: '#ff8a3d',
+    id: 'animals', name: '동물', en: 'Animals', emoji: '🐶', color: '#d9733a',
     words: [
       '강아지/Dog', '고양이/Cat', '토끼/Rabbit', '사자/Lion', '호랑이/Tiger', '코끼리/Elephant', '기린/Giraffe',
       '원숭이/Monkey', '판다/Panda', '펭귄/Penguin', '돌고래/Dolphin', '고래/Whale', '상어/Shark', '문어/Octopus',
@@ -12,11 +12,26 @@ window.DECKS = [
       '돼지/Pig', '양/Sheep', '염소/Goat', '낙타/Camel', '곰/Bear', '북극곰/Polar Bear', '여우/Fox', '늑대/Wolf',
       '너구리/Raccoon', '다람쥐/Squirrel', '햄스터/Hamster', '고슴도치/Hedgehog', '박쥐/Bat', '두더지/Mole',
       '수달/Otter', '물개/Seal', '해파리/Jellyfish', '불가사리/Starfish', '게/Crab', '새우/Shrimp', '금붕어/Goldfish',
-      '카멜레온/Chameleon', '공룡/Dinosaur', '나무늘보/Sloth', '고릴라/Gorilla', '치타/Cheetah', '사슴/Deer', '비버/Beaver'
+      '카멜레온/Chameleon', '공룡/Dinosaur', '나무늘보/Sloth', '고릴라/Gorilla', '치타/Cheetah', '사슴/Deer', '비버/Beaver',
+      '레서판다/Red Panda', '미어캣/Meerkat', '알파카/Alpaca', '라마/Llama', '표범/Leopard', '재규어/Jaguar',
+      '하이에나/Hyena', '들소/Bison', '순록/Reindeer', '무스/Moose', '오랑우탄/Orangutan', '침팬지/Chimpanzee',
+      '바다사자/Sea Lion', '바다코끼리/Walrus', '범고래/Orca', '해마/Seahorse', '가오리/Stingray', '복어/Pufferfish',
+      '랍스터/Lobster', '조개/Clam', '소라게/Hermit Crab', '성게/Sea Urchin', '연어/Salmon', '참치/Tuna', '메기/Catfish',
+      '뱀장어/Eel', '도마뱀/Lizard', '이구아나/Iguana', '코모도왕도마뱀/Komodo Dragon', '두꺼비/Toad', '도롱뇽/Salamander',
+      '올챙이/Tadpole', '반딧불이/Firefly', '매미/Cicada', '메뚜기/Grasshopper', '귀뚜라미/Cricket', '사마귀/Praying Mantis',
+      '장수풍뎅이/Rhinoceros Beetle', '사슴벌레/Stag Beetle', '모기/Mosquito', '파리/Fly', '바퀴벌레/Cockroach',
+      '지렁이/Earthworm', '애벌레/Caterpillar', '벌새/Hummingbird', '까치/Magpie', '까마귀/Crow', '참새/Sparrow',
+      '비둘기/Pigeon', '갈매기/Seagull', '딱따구리/Woodpecker', '펠리컨/Pelican', '칠면조/Turkey', '두루미/Crane',
+      '큰부리새/Toucan', '병아리/Chick', '망아지/Foal', '송아지/Calf', '아기 고양이/Kitten', '당나귀/Donkey',
+      '스컹크/Skunk', '오소리/Badger', '족제비/Weasel', '아르마딜로/Armadillo', '개미핥기/Anteater', '오리너구리/Platypus',
+      '웜뱃/Wombat', '기니피그/Guinea Pig', '친칠라/Chinchilla', '페럿/Ferret', '북극여우/Arctic Fox', '진돗개/Jindo Dog',
+      '푸들/Poodle', '치와와/Chihuahua', '달마시안/Dalmatian', '고래상어/Whale Shark', '해달/Sea Otter', '물소/Water Buffalo',
+      '멧돼지/Wild Boar', '고라니/Water Deer', '반달가슴곰/Asian Black Bear', '매/Falcon', '티라노사우루스/T. rex',
+      '트리케라톱스/Triceratops', '매머드/Mammoth', '수리부엉이/Eagle Owl', '거위/Goose', '청개구리/Tree Frog'
     ]
   },
   {
-    id: 'food', name: '음식', en: 'Food', emoji: '🍓', color: '#ff5d8f',
+    id: 'food', name: '음식', en: 'Food', emoji: '🍓', color: '#cf5577',
     words: [
       '사과/Apple', '바나나/Banana', '딸기/Strawberry', '수박/Watermelon', '포도/Grapes', '귤/Tangerine', '복숭아/Peach',
       '파인애플/Pineapple', '망고/Mango', '레몬/Lemon', '체리/Cherry', '키위/Kiwi', '당근/Carrot', '감자/Potato',
@@ -28,11 +43,26 @@ window.DECKS = [
       '소시지/Sausage', '빵/Bread', '케이크/Cake', '쿠키/Cookie', '도넛/Donut', '아이스크림/Ice Cream',
       '초콜릿/Chocolate', '사탕/Candy', '젤리/Jelly', '팝콘/Popcorn', '솜사탕/Cotton Candy', '붕어빵/Fish-shaped Bun',
       '호떡/Sweet Pancake', '팥빙수/Bingsu', '와플/Waffle', '우유/Milk', '주스/Juice', '치즈/Cheese', '요거트/Yogurt',
-      '시리얼/Cereal', '밥/Rice', '국수/Noodles', '수프/Soup', '샐러드/Salad', '마카롱/Macaron', '꿀/Honey', '땅콩/Peanut'
+      '시리얼/Cereal', '밥/Rice', '국수/Noodles', '수프/Soup', '샐러드/Salad', '마카롱/Macaron', '꿀/Honey', '땅콩/Peanut',
+      '배/Pear', '감/Persimmon', '참외/Korean Melon', '멜론/Melon', '블루베리/Blueberry', '자몽/Grapefruit',
+      '오렌지/Orange', '코코넛/Coconut', '아보카도/Avocado', '석류/Pomegranate', '밤/Chestnut', '호두/Walnut',
+      '시금치/Spinach', '배추/Napa Cabbage', '양배추/Cabbage', '무/Radish', '가지/Eggplant', '호박/Pumpkin',
+      '파프리카/Bell Pepper', '고추/Chili Pepper', '마늘/Garlic', '콩나물/Bean Sprouts', '두부/Tofu',
+      '김치찌개/Kimchi Stew', '된장찌개/Soybean Paste Stew', '삼겹살/Pork Belly', '갈비/Galbi', '잡채/Japchae',
+      '냉면/Cold Noodles', '칼국수/Knife-cut Noodles', '짬뽕/Spicy Seafood Noodles', '탕수육/Sweet and Sour Pork',
+      '순대/Sundae', '어묵/Fish Cake', '주먹밥/Rice Ball', '볶음밥/Fried Rice', '오므라이스/Omurice',
+      '계란말이/Rolled Omelet', '떡국/Rice Cake Soup', '송편/Songpyeon', '삼계탕/Ginseng Chicken Soup',
+      '파전/Green Onion Pancake', '닭강정/Sweet Crispy Chicken', '컵라면/Cup Noodles', '우동/Udon', '타코/Taco',
+      '스테이크/Steak', '베이컨/Bacon', '햄/Ham', '새우튀김/Fried Shrimp', '생선구이/Grilled Fish', '토스트/Toast',
+      '크루아상/Croissant', '베이글/Bagel', '핫케이크/Pancake', '머핀/Muffin', '컵케이크/Cupcake', '푸딩/Pudding',
+      '마시멜로/Marshmallow', '껌/Gum', '감자칩/Potato Chips', '프레첼/Pretzel', '탕후루/Tanghulu', '약과/Yakgwa',
+      '식혜/Sikhye', '콜라/Cola', '레모네이드/Lemonade', '핫초코/Hot Chocolate', '버블티/Bubble Tea', '물/Water',
+      '녹차/Green Tea', '버터/Butter', '잼/Jam', '케첩/Ketchup', '소금/Salt', '설탕/Sugar', '누룽지/Scorched Rice',
+      '떡꼬치/Rice Cake Skewer', '군고구마/Roasted Sweet Potato', '찐빵/Steamed Bun'
     ]
   },
   {
-    id: 'jobs', name: '직업', en: 'Jobs', emoji: '👩‍🚒', color: '#3d8bff',
+    id: 'jobs', name: '직업', en: 'Jobs', emoji: '👩‍🚒', color: '#3c6db0',
     words: [
       '의사/Doctor', '간호사/Nurse', '선생님/Teacher', '경찰관/Police Officer', '소방관/Firefighter', '요리사/Chef',
       '제빵사/Baker', '농부/Farmer', '어부/Fisherman', '우주비행사/Astronaut', '비행기 조종사/Pilot',
@@ -45,11 +75,26 @@ window.DECKS = [
       '프로그래머/Programmer', '디자이너/Designer', '피아니스트/Pianist', '지휘자/Conductor', '사서/Librarian',
       '계산원/Cashier', '환경미화원/Street Cleaner', '구조대원/Lifeguard', '등산가/Mountain Climber',
       '고고학자/Archaeologist', '바리스타/Barista', '경호원/Bodyguard', '왕/King', '공주/Princess', '해적/Pirate',
-      '닌자/Ninja', '마법사/Wizard'
+      '닌자/Ninja', '마법사/Wizard',
+      '대통령/President', '은행원/Bank Teller', '변호사/Lawyer', '교수/Professor', '유치원 선생님/Kindergarten Teacher',
+      '웹툰 작가/Webtoon Artist', '만화가/Cartoonist', '애니메이터/Animator', '게임 개발자/Game Developer',
+      '프로게이머/Pro Gamer', '영화감독/Film Director', '성우/Voice Actor', '개그맨/Comedian', '모델/Model',
+      '패션 디자이너/Fashion Designer', '메이크업 아티스트/Makeup Artist', '네일 아티스트/Nail Artist',
+      '꽃집 주인/Florist', '파티시에/Pastry Chef', '웨이터/Waiter', '택시 기사/Taxi Driver', '기관사/Train Driver',
+      '선장/Ship Captain', '트럭 운전사/Truck Driver', '자동차 정비사/Car Mechanic', '전기 기사/Electrician',
+      '배관공/Plumber', '경비원/Security Guard', '산림 보호원/Forest Ranger', '해양 생물학자/Marine Biologist',
+      '기상캐스터/Weather Forecaster', '천문학자/Astronomer', '외과의사/Surgeon', '한의사/Korean Medicine Doctor',
+      '안경사/Optician', '물리치료사/Physical Therapist', '구급대원/Paramedic', '해양 경찰/Coast Guard',
+      '태권도 사범/Taekwondo Master', '발레리나/Ballerina', '피겨 선수/Figure Skater', '골프 선수/Golfer',
+      '테니스 선수/Tennis Player', '농구 선수/Basketball Player', '심판/Referee', '코치/Coach', '통역사/Interpreter',
+      '외교관/Diplomat', '시장/Mayor', '시인/Poet', '조각가/Sculptor', '도예가/Potter', '뮤지컬 배우/Musical Actor',
+      '래퍼/Rapper', 'DJ/DJ', '작곡가/Composer', '양봉가/Beekeeper', '목장 주인/Rancher', '해녀/Haenyeo Diver',
+      '대장장이/Blacksmith', '기사/Knight', '여왕/Queen', '카우보이/Cowboy', '탐험가/Explorer', '스파이/Spy',
+      '세탁소 사장님/Dry Cleaner', '부동산 중개인/Real Estate Agent', '번역가/Translator'
     ]
   },
   {
-    id: 'actions', name: '동작 흉내', en: 'Act It Out', emoji: '🤸', color: '#1fbf75',
+    id: 'actions', name: '동작 흉내', en: 'Act It Out', emoji: '🤸', color: '#2f8a66',
     words: [
       '줄넘기하기/Jump Rope', '양치질하기/Brush Teeth', '세수하기/Wash Your Face', '머리 감기/Wash Your Hair',
       '수영하기/Swim', '자전거 타기/Ride a Bike', '공 차기/Kick a Ball', '농구 슛/Shoot a Basket',
@@ -66,28 +111,63 @@ window.DECKS = [
       '아이스크림 먹기/Eat Ice Cream', '국수 후루룩/Slurp Noodles', '우산 쓰기/Open an Umbrella',
       '문 두드리기/Knock on a Door', '손 씻기/Wash Your Hands', '신발 끈 묶기/Tie Your Shoes', '활 쏘기/Shoot an Arrow',
       '마술 부리기/Do a Magic Trick', '요가하기/Do Yoga', '팔굽혀펴기/Do Push-ups', '박수 치기/Clap',
-      '손 흔들기/Wave', '엄마 흉내/Act Like Mom', '아빠 흉내/Act Like Dad'
+      '손 흔들기/Wave', '엄마 흉내/Act Like Mom', '아빠 흉내/Act Like Dad',
+      '김밥 말기/Roll Gimbap', '머리 빗기/Comb Your Hair', '옷 입기/Get Dressed', '넘어지기/Fall Down',
+      '엉덩방아 찧기/Fall on Your Bottom', '줄타기/Walk a Tightrope', '훌라후프/Hula Hoop', '제기차기/Jegichagi',
+      '팽이 돌리기/Spin a Top', '연날리기/Fly a Kite', '눈싸움/Snowball Fight', '눈사람 만들기/Build a Snowman',
+      '모래성 쌓기/Build a Sandcastle', '그네 타기/Swing', '미끄럼틀 타기/Go Down a Slide', '시소 타기/Ride a Seesaw',
+      '트램펄린 뛰기/Jump on a Trampoline', '롤러코스터 타기/Ride a Roller Coaster', '말 타기/Ride a Horse',
+      '노 젓기/Row a Boat', '서핑하기/Surf', '암벽 등반/Rock Climbing', '배드민턴/Badminton', '탁구/Ping Pong',
+      '테니스/Tennis', '골프/Golf', '야구 방망이 휘두르기/Swing a Bat', '역도/Weightlifting', '발레/Ballet',
+      '물구나무서기/Handstand', '앞구르기/Forward Roll', '스트레칭/Stretch', '허들 넘기/Jump Hurdles',
+      '셀카 찍기/Take a Selfie', '게임하기/Play Video Games', '문자 보내기/Text Someone', '컴퓨터 타자 치기/Type',
+      '아기 재우기/Rock a Baby', '강아지 산책/Walk the Dog', '고양이 쓰다듬기/Pet a Cat', '물 마시기/Drink Water',
+      '뜨거운 음식 먹기/Eat Something Hot', '매운 음식 먹기/Eat Spicy Food', '신 레몬 먹기/Eat a Sour Lemon',
+      '수박 먹기/Eat Watermelon', '옥수수 먹기/Eat Corn on the Cob', '피자 반죽 돌리기/Toss Pizza Dough',
+      '다림질하기/Iron Clothes', '망치질하기/Hammer a Nail', '톱질하기/Saw Wood', '삽질하기/Dig with a Shovel',
+      '화분에 물 주기/Water the Plants', '모기 잡기/Swat a Mosquito', '거울 보기/Look in a Mirror',
+      '슈퍼맨처럼 날기/Fly Like Superman', '거미줄 쏘기/Shoot Webs', '마법 지팡이 휘두르기/Wave a Magic Wand',
+      '칼싸움/Sword Fight', '닭 흉내/Act Like a Chicken', '코끼리 흉내/Act Like an Elephant', '뱀 흉내/Act Like a Snake',
+      '게처럼 걷기/Walk Like a Crab', '개구리처럼 뛰기/Jump Like a Frog', '보이지 않는 벽/Mime an Invisible Wall',
+      '수업 시간에 졸기/Doze Off in Class', '늦어서 뛰어가기/Run Because You\'re Late',
+      '무거운 짐 들기/Lift Something Heavy', '추워서 떨기/Shiver in the Cold', '더워서 부채질/Fan Yourself',
+      '선물 열기/Open a Present', '생일 촛불 끄기/Blow Out Candles', '가위바위보/Rock Paper Scissors'
     ]
   },
   {
-    id: 'characters', name: '캐릭터', en: 'Characters', emoji: '🦸', color: '#9b5cff',
+    id: 'characters', name: '캐릭터', en: 'Characters', emoji: '🦸', color: '#7458b8',
     words: [
-      '뽀로로/Pororo', '크롱/Crong', '루피/Loopy', '타요/Tayo', '핑크퐁/Pinkfong', '아기상어/Baby Shark',
-      '하츄핑/Hachuping', '신비/Shinbi', '브레드/Bread', '짱구/Shin-chan', '도라에몽/Doraemon', '피카츄/Pikachu',
-      '이브이/Eevee', '잠만보/Snorlax', '푸린/Jigglypuff', '커비/Kirby', '마리오/Mario', '루이지/Luigi', '요시/Yoshi',
-      '소닉/Sonic', '헬로키티/Hello Kitty', '쿠로미/Kuromi', '마이멜로디/My Melody', '시나모롤/Cinnamoroll',
-      '폼폼푸린/Pompompurin', '스누피/Snoopy', '미키 마우스/Mickey Mouse', '미니 마우스/Minnie Mouse',
+      '뽀로로/Pororo', '크롱/Crong', '루피/Loopy', '포비/Poby', '에디/Eddy', '패티/Petty', '타요/Tayo',
+      '핑크퐁/Pinkfong', '호기/Hogi', '아기상어/Baby Shark', '티니핑/Teenieping', '하츄핑/Hachuping', '로미/Romi',
+      '신비/Shinbi', '브레드/Bread', '라바/Larva', '코코몽/Cocomong', '로보카 폴리/Robocar Poli', '헬로카봇/Hello Carbot',
+      '또봇/Tobot', '슈퍼윙스/Super Wings', '짱구/Shin-chan', '도라에몽/Doraemon', '피카츄/Pikachu', '이브이/Eevee',
+      '잠만보/Snorlax', '푸린/Jigglypuff', '꼬부기/Squirtle', '파이리/Charmander', '이상해씨/Bulbasaur',
+      '고라파덕/Psyduck', '메타몽/Ditto', '뮤츠/Mewtwo', '커비/Kirby', '마리오/Mario', '루이지/Luigi', '요시/Yoshi',
+      '피치 공주/Princess Peach', '쿠파/Bowser', '동키콩/Donkey Kong', '소닉/Sonic', '팩맨/Pac-Man',
+      '마인크래프트 스티브/Minecraft Steve', '크리퍼/Creeper', '헬로키티/Hello Kitty', '쿠로미/Kuromi',
+      '마이멜로디/My Melody', '시나모롤/Cinnamoroll', '폼폼푸린/Pompompurin', '스누피/Snoopy', '미피/Miffy',
+      '무민/Moomin', '패딩턴/Paddington', '피터 래빗/Peter Rabbit', '가필드/Garfield', '톰과 제리/Tom and Jerry',
+      '벅스 바니/Bugs Bunny', '핑구/Pingu', '페파 피그/Peppa Pig', '블루이/Bluey', '퍼피 구조대/PAW Patrol',
+      '토마스 기차/Thomas the Tank Engine', '미키 마우스/Mickey Mouse', '미니 마우스/Minnie Mouse',
       '도널드 덕/Donald Duck', '곰돌이 푸/Winnie the Pooh', '엘사/Elsa', '안나/Anna', '올라프/Olaf', '모아나/Moana',
-      '라푼젤/Rapunzel', '신데렐라/Cinderella', '백설공주/Snow White', '인어공주/The Little Mermaid', '스티치/Stitch',
-      '니모/Nemo', '도리/Dory', '우디/Woody', '버즈/Buzz Lightyear', '슈렉/Shrek', '미니언즈/Minions',
-      '스폰지밥/SpongeBob', '뚱이/Patrick', '해리 포터/Harry Potter', '스파이더맨/Spider-Man', '아이언맨/Iron Man',
-      '헐크/Hulk', '배트맨/Batman', '슈퍼맨/Superman', '원더우먼/Wonder Woman', '토토로/Totoro', '라이언/Ryan',
-      '춘식이/Choonsik', '펭수/Pengsoo', '둘리/Dooly', '산타클로스/Santa Claus', '피노키오/Pinocchio',
-      '피터팬/Peter Pan', '팅커벨/Tinker Bell', '앨리스/Alice', '루미/Rumi', '진우/Jinu', '더피/Derpy'
+      '라푼젤/Rapunzel', '신데렐라/Cinderella', '백설공주/Snow White', '인어공주/The Little Mermaid', '벨/Belle',
+      '야수/Beast', '뮬란/Mulan', '알라딘/Aladdin', '지니/Genie', '심바/Simba', '품바/Pumbaa', '스티치/Stitch',
+      '니모/Nemo', '도리/Dory', '우디/Woody', '버즈/Buzz Lightyear', '라이트닝 맥퀸/Lightning McQueen',
+      '설리/Sulley', '마이크/Mike Wazowski', '기쁨이/Joy', '슬픔이/Sadness', '버럭이/Anger', '월-E/WALL-E',
+      '슈렉/Shrek', '미니언즈/Minions', '스폰지밥/SpongeBob', '뚱이/Patrick', '해리 포터/Harry Potter',
+      '스파이더맨/Spider-Man', '아이언맨/Iron Man', '헐크/Hulk', '캡틴 아메리카/Captain America', '토르/Thor',
+      '블랙 팬서/Black Panther', '그루트/Groot', '배트맨/Batman', '슈퍼맨/Superman', '원더우먼/Wonder Woman',
+      '다스 베이더/Darth Vader', '요다/Yoda', '토토로/Totoro', '손오공/Son Goku', '아톰/Astro Boy', '코난/Detective Conan',
+      '케로로/Keroro', '몽키 D. 루피/Monkey D. Luffy', '나루토/Naruto', '세일러문/Sailor Moon', '라이언/Ryan',
+      '춘식이/Choonsik', '펭수/Pengsoo', '둘리/Dooly', '홍길동/Hong Gil-dong', '흥부/Heungbu', '놀부/Nolbu',
+      '콩쥐/Kongjwi', '도깨비/Dokkaebi', '구미호/Gumiho', '산타클로스/Santa Claus', '피노키오/Pinocchio',
+      '피터팬/Peter Pan', '팅커벨/Tinker Bell', '앨리스/Alice', '헨젤과 그레텔/Hansel and Gretel',
+      '빨간 모자/Little Red Riding Hood', '잭과 콩나무/Jack and the Beanstalk', '걸리버/Gulliver',
+      '셜록 홈스/Sherlock Holmes', '루미/Rumi', '미라/Mira', '조이/Zoey', '진우/Jinu', '더피/Derpy'
     ]
   },
   {
-    id: 'songs', name: '동요', en: 'Kids Songs', emoji: '🎵', color: '#ffc21a',
+    id: 'songs', name: '동요', en: 'Kids Songs', emoji: '🎵', color: '#c9961a',
     words: [
       '곰 세 마리/Three Bears', '산토끼/Mountain Rabbit', '나비야/Butterfly', '학교 종/School Bell',
       '반짝반짝 작은 별/Twinkle Twinkle Little Star', '생일 축하합니다/Happy Birthday', '아기상어/Baby Shark',
@@ -104,22 +184,48 @@ window.DECKS = [
       '꼬부랑 할머니/Crooked Old Grandma', '즐거운 나의 집/Home Sweet Home', '런던 다리/London Bridge',
       '거미가 줄을 타고/Itsy Bitsy Spider', '뽀뽀뽀/Bbo Bbo Bbo', '어른들은 몰라요/Grown-ups Don\'t Know',
       '고추 먹고 맴맴/Spicy Pepper Spin', '기찻길 옆 오막살이/Cottage by the Railroad', '시냇물/Babbling Brook',
-      '노을/Sunset', '구슬비/Bead Rain', '작은 동물원/Little Zoo', '상어 가족/Shark Family', '할아버지 시계/Grandfather\'s Clock'
+      '노을/Sunset', '구슬비/Bead Rain', '작은 동물원/Little Zoo', '상어 가족/Shark Family', '할아버지 시계/Grandfather\'s Clock',
+      '겨울바람/Winter Wind', '어린이날 노래/Children\'s Day Song', '꽃밭에서/In the Flower Garden', '봄나들이/Spring Outing',
+      '고드름/Icicle', '펄펄 눈이 옵니다/Snow Is Falling', '산바람 강바람/Mountain Wind River Wind', '개나리/Forsythia',
+      '무엇이 무엇이 똑같을까/What Is the Same', '동그라미 그리려다/Drawing a Circle', '원숭이 엉덩이는 빨개/Monkey\'s Bottom Is Red',
+      '악어떼/Crocodiles', '우리 집 강아지/Our Puppy', '꼬마 자동차 붕붕/Little Car Boong Boong',
+      '산 위에서 부는 바람/Wind on the Mountain', '초록 바다/Green Sea', '엄마야 누나야/Mom and Sister',
+      '과꽃/China Aster', '다람쥐/Squirrel', '멋쟁이 토마토/Fancy Tomato', '아빠와 크레파스/Dad and Crayons',
+      '내 동생/My Little Brother', '아기 공룡 둘리/Baby Dinosaur Dooly', '산할아버지/Grandpa Mountain',
+      '겨울나무/Winter Tree', '피노키오/Pinocchio', '숲속을 걸어요/Walking in the Forest', '호키포키/Hokey Pokey',
+      '고요한 밤 거룩한 밤/Silent Night', '울면 안 돼/Santa Claus Is Coming to Town', '올드 맥도날드/Old MacDonald',
+      '빙고/Bingo', '행복하면 박수 쳐/If You\'re Happy and You Know It', '메리의 어린 양/Mary Had a Little Lamb',
+      '버스 바퀴/The Wheels on the Bus', '산골짝의 다람쥐/Squirrel in the Valley', '모두 다 꽃이야/Everyone Is a Flower'
     ]
   },
   {
-    id: 'kpop', name: 'K-pop', en: 'K-pop', emoji: '🎤', color: '#ff4fd8',
+    id: 'kpop', name: 'K-pop', en: 'K-pop', emoji: '🎤', color: '#b8468f',
     words: [
       '방탄소년단/BTS', '블랙핑크/BLACKPINK', '뉴진스/NewJeans', '아이브/IVE', '르세라핌/LE SSERAFIM', '에스파/aespa',
       '트와이스/TWICE', '세븐틴/SEVENTEEN', '스트레이 키즈/Stray Kids', '투모로우바이투게더/TXT', '엔하이픈/ENHYPEN',
       '아이들/i-dle', '있지/ITZY', '엔믹스/NMIXX', '아일릿/ILLIT', '베이비몬스터/BABYMONSTER', '라이즈/RIIZE',
       '보이넥스트도어/BOYNEXTDOOR', '투어스/TWS', '제로베이스원/ZEROBASEONE', '레드벨벳/Red Velvet', '마마무/MAMAMOO',
       '빅뱅/BIGBANG', '엑소/EXO', '샤이니/SHINee', 'NCT 드림/NCT DREAM', '키키/KiiiKiii', '하츠투하츠/Hearts2Hearts',
-      '코르티스/CORTIS', '아이유/IU', '지수/Jisoo', '제니/Jennie', '로제/Rosé', '리사/Lisa', '정국/Jungkook', '뷔/V',
+      '코르티스/CORTIS', '스테이씨/STAYC', '프로미스나인/fromis_9', '오마이걸/OH MY GIRL', '소녀시대/Girls\' Generation',
+      '원더걸스/Wonder Girls', '투애니원/2NE1', '동방신기/TVXQ', '슈퍼주니어/Super Junior', '갓세븐/GOT7',
+      '몬스타엑스/MONSTA X', '에이티즈/ATEEZ', '더보이즈/THE BOYZ', '트레저/TREASURE', '데이식스/DAY6', '케플러/Kep1er',
+      '피프티피프티/FIFTY FIFTY', '미야오/MEOVV', '이즈나/izna', 'NCT 위시/NCT WISH', '악뮤/AKMU',
+      '아이유/IU', '지수/Jisoo', '제니/Jennie', '로제/Rosé', '리사/Lisa', '정국/Jungkook', '뷔/V',
       '지민/Jimin', '진/Jin', '슈가/Suga', 'RM/RM', '제이홉/j-hope', '장원영/Jang Won-young', '안유진/An Yu-jin',
-      '카리나/Karina', '윈터/Winter', '하니/Hanni', '민지/Minji', '해린/Haerin', '김채원/Kim Chae-won', '사쿠라/Sakura',
-      '카즈하/Kazuha', '나연/Nayeon', '지드래곤/G-Dragon', '태연/Taeyeon', '싸이/PSY', '임영웅/Lim Young-woong',
-      '헌트릭스/HUNTR/X', '사자 보이즈/Saja Boys', '골든/Golden', '강남스타일/Gangnam Style'
+      '레이/Rei', '리즈/Liz', '이서/Leeseo', '가을/Gaeul', '카리나/Karina', '윈터/Winter', '닝닝/Ningning', '지젤/Giselle',
+      '하니/Hanni', '민지/Minji', '해린/Haerin', '다니엘/Danielle', '혜인/Hyein', '김채원/Kim Chae-won', '사쿠라/Sakura',
+      '카즈하/Kazuha', '허윤진/Huh Yun-jin', '홍은채/Hong Eun-chae', '나연/Nayeon', '정연/Jeongyeon', '모모/Momo',
+      '사나/Sana', '지효/Jihyo', '미나/Mina', '다현/Dahyun', '채영/Chaeyoung', '쯔위/Tzuyu', '예지/Yeji', '리아/Lia',
+      '류진/Ryujin', '채령/Chaeryeong', '유나/Yuna', '우기/Yuqi', '미연/Miyeon', '소연/Soyeon', '원빈/Wonbin',
+      '성한빈/Sung Han-bin', '방찬/Bang Chan', '현진/Hyunjin', '필릭스/Felix', '연준/Yeonjun', '수빈/Soobin',
+      '민규/Mingyu', '정한/Jeonghan', '호시/Hoshi', '도겸/DK', '승관/Seungkwan', '지드래곤/G-Dragon', '태양/Taeyang',
+      '대성/Daesung', '태연/Taeyeon', '백현/Baekhyun', '카이/Kai', '태민/Taemin', '마크/Mark', '해찬/Haechan',
+      '싸이/PSY', '보아/BoA', '비/Rain', '이효리/Lee Hyori', '화사/Hwasa', '청하/Chungha', '선미/Sunmi',
+      '전소미/Jeon Somi', '비비/BIBI', '이영지/Lee Young-ji', '임영웅/Lim Young-woong',
+      '헌트릭스/HUNTR/X', '사자 보이즈/Saja Boys', '골든/Golden', '소다 팝/Soda Pop', '강남스타일/Gangnam Style',
+      '아파트/APT.', '하이프 보이/Hype Boy', '디토/Ditto', '러브 다이브/LOVE DIVE', '슈퍼노바/Supernova',
+      '넥스트 레벨/Next Level', '다이너마이트/Dynamite', '뚜두뚜두/DDU-DU DDU-DU', '마그네틱/Magnetic',
+      '위플래시/Whiplash', '아이 엠/I AM', '버터/Butter'
     ]
   }
 ];
