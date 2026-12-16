@@ -34,3 +34,7 @@
 - 가족 덱 저장(빈 줄 무시, `한글/English` 분리) 정상. 콘솔 오류 없음.
 - 키가 낮은 가로 화면에서 준비 화면 "시작!" 버튼이 잘려서 높이 500px 이하일 때 크기를 줄임.
 - 아이폰 실제 기울기 방향·권한 창·Wake Lock은 아직 확인 못 함.
+
+## 배포 (2026-12-16)
+- 저장소: https://github.com/lifechange-2030/forehead-quiz (사용자가 만듦), main 브랜치 루트로 GitHub Pages를 켬.
+- 주소: https://lifechange-2030.github.io/forehead-quiz/ — https로 열리고 덱 7개가 나오며 콘솔 오류 없음.
