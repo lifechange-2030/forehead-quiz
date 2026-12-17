@@ -1,0 +1,36 @@
+<!-- 홈 화면 아이콘 원본: 이마에 카드를 댄 아이가 위를 올려다보는 그림 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- 바탕 -->
+  <rect width="1024" height="1024" fill="#d4e9e2"/>
+  <circle cx="170" cy="190" r="22" fill="#ffffff" opacity=".8"/>
+  <circle cx="880" cy="150" r="14" fill="#ffffff" opacity=".8"/>
+  <circle cx="900" cy="560" r="18" fill="#ffffff" opacity=".7"/>
+
+  <!-- 얼굴 -->
+  <ellipse cx="512" cy="980" rx="380" ry="420" fill="#f6c9a4"/>
+  <!-- 머리카락 -->
+  <path d="M132 900 C 120 600, 300 470, 512 470 C 724 470, 904 600, 892 900
+           C 840 780, 760 700, 700 690 C 640 760, 560 770, 512 700
+           C 470 770, 380 770, 320 690 C 260 700, 180 780, 132 900 Z" fill="#5a3a26"/>
+  <!-- 볼 -->
+  <ellipse cx="300" cy="960" rx="55" ry="30" fill="#f39a8c" opacity=".55"/>
+  <ellipse cx="724" cy="960" rx="55" ry="30" fill="#f39a8c" opacity=".55"/>
+  <!-- 눈 (위를 올려다봄) -->
+  <ellipse cx="380" cy="850" rx="78" ry="92" fill="#ffffff"/>
+  <ellipse cx="644" cy="850" rx="78" ry="92" fill="#ffffff"/>
+  <circle cx="392" cy="808" r="46" fill="#2b2350"/>
+  <circle cx="632" cy="808" r="46" fill="#2b2350"/>
+  <circle cx="408" cy="790" r="15" fill="#ffffff"/>
+  <circle cx="648" cy="790" r="15" fill="#ffffff"/>
+  <!-- 눈썹 (궁금한 표정) -->
+  <path d="M300 732 Q 370 700 440 728" stroke="#5a3a26" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <path d="M584 716 Q 654 680 724 712" stroke="#5a3a26" stroke-width="18" fill="none" stroke-linecap="round"/>
+
+  <!-- 이마 위 카드 -->
+  <g transform="translate(0 150) rotate(-5 512 340)">
+    <rect x="112" y="150" width="800" height="380" rx="56" fill="#ffffff"/>
+    <rect x="136" y="174" width="752" height="332" rx="40" fill="#e8862a"/>
+    <text x="498" y="408" text-anchor="middle" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif"
+          font-weight="900" font-size="190" fill="#ffffff" letter-spacing="-6">뭐게?</text>
+  </g>
+</svg>
