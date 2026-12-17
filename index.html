@@ -131,6 +131,10 @@
   #rec { position: absolute; top: 14px; right: 18px; font-size: 13px; font-weight: 700; letter-spacing: .08em;
          color: #fff; background: rgba(211,49,44,.9); border-radius: 50px; padding: 2px 10px; display: none; text-shadow: none; }
   #rec.on { display: block; }
+  #mic { position: absolute; top: 14px; left: 18px; font-size: 13px; font-weight: 700; color: #fff; background: rgba(0,0,0,.25);
+         border-radius: 50px; padding: 2px 10px; display: none; text-shadow: none; }
+  #mic.on { display: block; }
+  #mic.heard { background: rgba(255,255,255,.9); color: var(--ink); }
   .tapguide { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: space-between;
               padding: 0 22px; font-size: 12px; color: rgba(255,255,255,.6); text-shadow: none; }
   #placeTip { position: absolute; bottom: 14px; left: 0; right: 0; font-size: 15px; color: rgba(255,255,255,.75); text-shadow: none; }
@@ -195,6 +199,7 @@
   <div class="opts">
     <label><input type="checkbox" id="flip"> 정답·패스 방향 바꾸기</label>
     <label><input type="checkbox" id="camOpt"> 카메라로 녹화하기 (끝나면 영상 저장)</label>
+    <label><input type="checkbox" id="voiceOpt"> 말로 정답·패스 (아이폰은 Safari에서만 돼요)</label>
     아이폰은 제어 센터에서 <b>화면 세로 고정을 꺼야</b> 가로로 돌아가요.<br>
     Safari·Chrome 공유 버튼 → <b>홈 화면에 추가</b>하면 전체 화면으로 할 수 있어요.
   </div>
@@ -237,6 +242,7 @@
     <div class="g"><b>⭕ 정답</b><span id="howOk"></span></div>
     <div class="o"><b>⏭ 패스</b><span id="howPass"></span></div>
   </div>
+  <p class="hint" id="rdVoice">🎤 말로도 돼요: 단어를 맞게 말하거나, 설명하는 사람이 "정답" 또는 "패스"라고 외치면 넘어가요.</p>
   <p class="msg" id="rdMsg"></p>
   <div class="row" style="justify-content:center">
     <button class="pill" id="rdStart" style="font-size:26px;padding:18px 46px">시작!</button>
@@ -255,6 +261,7 @@
       <div id="time">1:00</div>
     </div>
     <div id="rec">● REC</div>
+    <div id="mic">🎤 듣는 중</div>
     <div id="placeTip"></div>
     <div class="tapguide"><span>← 누르면 패스</span><span>누르면 정답 →</span></div>
   </div>
@@ -340,6 +347,7 @@ function renderHome() {
   g.appendChild(add);
   $('flip').checked = store.get('flip', false);
   $('camOpt').checked = store.get('cam', true);
+  $('voiceOpt').checked = store.get('voice', true);
 }
 $('flip').onchange = e => store.set('flip', e.target.checked);
 
@@ -514,6 +522,60 @@ function stopRec() {
   });
 }
 
+// ---------- 말로 정답·패스 (Web Speech API) ----------
+// 아이폰은 Safari에서만 동작 (Chrome 등 다른 브라우저는 함수는 있어도 권한 창이 안 떠서 안 됨)
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let sr = null, srWanted = false, srOn = false, srLast = null, srUsed = {};
+const SAY_OK = /정답/, SAY_PASS = /패스|pass/;
+function normSay(t) { return (t || '').toLowerCase().replace(/[\s.,!?~'"·\-]/g, ''); }
+function startListening() {
+  if (!SR || !store.get('voice', true)) return;
+  srWanted = true;
+  if (!sr) {
+    sr = new SR();
+    sr.lang = 'ko-KR'; sr.continuous = true; sr.interimResults = true; sr.maxAlternatives = 3;
+    sr.onstart = () => { srOn = true; $('mic').classList.add('on'); };
+    sr.onend = () => {
+      srOn = false; srLast = null; srUsed = {}; $('mic').classList.remove('on');
+      if (srWanted) setTimeout(() => { if (srWanted) try { sr.start(); } catch (e) {} }, 250); // 조용하면 끊겨서 다시 켬
+    };
+    sr.onerror = e => {
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+        srWanted = false;
+        $('placeTip').textContent = '말로 정답·패스는 Safari에서 마이크·음성 인식을 허용해야 돼요';
+      }
+    };
+    sr.onresult = onSpeech;
+  }
+  if (!srOn) try { sr.start(); } catch (e) {}
+}
+function stopListening() { srWanted = false; if (sr) try { sr.abort(); } catch (e) {} }
+// 이미 처리한 말은 다시 보지 않도록, 결과마다 읽은 글자 수를 기억
+function markHeard() {
+  if (!srLast) return;
+  for (let i = 0; i < srLast.length; i++) srUsed[i] = normSay(srLast[i][0].transcript).length;
+}
+function onSpeech(e) {
+  srLast = e.results;
+  if (!game || !game.live || game.busy) return;
+  const w = game.word, ko = normSay(w.ko), en = normSay(w.en);
+  for (let i = e.resultIndex; i < e.results.length; i++) {
+    const r = e.results[i];
+    for (let j = 0; j < r.length; j++) {
+      const t = normSay(r[j].transcript).slice(srUsed[i] || 0);
+      if (!t) continue;
+      let hit = null;
+      if ((ko && t.includes(ko)) || (en.length >= 3 && t.includes(en)) || SAY_OK.test(t)) hit = true;
+      else if (SAY_PASS.test(t)) hit = false;
+      if (hit !== null) {
+        $('mic').classList.add('heard'); setTimeout(() => $('mic').classList.remove('heard'), 600);
+        answer(hit);
+        return;
+      }
+    }
+  }
+}
+
 // ---------- 기울기 ----------
 // 화면이 하늘을 보면 +1, 세워져 있으면 0, 바닥을 보면 -1 (context-notes.md 참고)
 const PLACE_Z = 0.25, PLACE_MS = 700; // 이만큼 세운 채로 이 시간 동안 있으면 "이마에 댔다"로 봄
@@ -556,11 +618,13 @@ function openReady(d) {
   $('howOk').textContent = flip ? '화면이 하늘 보게 젖히기' : '화면이 바닥 보게 숙이기';
   $('howPass').textContent = flip ? '화면이 바닥 보게 숙이기' : '화면이 하늘 보게 젖히기';
   $('rdMsg').textContent = '';
+  $('rdVoice').hidden = !store.get('voice', true);
   show('ready');
 }
 $('rdBack').onclick = () => show('home');
 async function prepareAndStart() {
   const permP = askTiltPermission(); // 터치 직후 바로 불러야 아이폰이 권한 창을 띄움
+  startListening();
   const wantCam = store.get('cam', true);
   unlockAudio(wantCam);
   const ok = await permP;
@@ -601,6 +665,7 @@ function setPhase(p, big, tint) {
   }
 }
 function showWord() {
+  markHeard();
   game.word = nextWord();
   $('word').textContent = game.word.ko;
   $('wordEn').textContent = game.word.en;
@@ -658,6 +723,7 @@ async function finish() {
   clearInterval(game.timer);
   game.live = false; game.phase = 'end';
   sfx.end(); setPhase('end', '시간 끝!', 'end');
+  stopListening();
   unlockScreen();
   const g = game;
   const [blob] = await Promise.all([stopRec(), new Promise(r => setTimeout(r, 1800))]);
@@ -705,6 +771,7 @@ $('rsSave').onclick = async () => {
 };
 $('rsAgain').onclick = prepareAndStart;
 $('rsHome').onclick = () => { closeCamera(); renderHome(); show('home'); };
+$('voiceOpt').onchange = e => { store.set('voice', e.target.checked); if (!e.target.checked) stopListening(); };
 $('camOpt').onchange = e => { store.set('cam', e.target.checked); if (!e.target.checked) closeCamera(); };
 
 renderHome();
