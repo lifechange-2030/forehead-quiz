@@ -108,30 +108,48 @@
   .how .g b { color: var(--ok); } .how .o b { color: var(--pass); }
   .msg { color: var(--danger); min-height: 1.4em; font-size: 14px; margin: 6px 0; }
 
-  /* 게임 화면 */
-  #play { position: fixed; inset: 0; color: #fff; overflow: hidden; }
-  #play.on { display: flex; flex-direction: column; }
-  .bar {
-    display: flex; justify-content: space-between; align-items: center; font-size: 22px; font-weight: 600;
-    padding: calc(10px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 0 calc(20px + env(safe-area-inset-left));
+  /* 게임 화면: 흰 테두리 안에 덱 색 + 뒤에 카메라가 옅게 비침 */
+  #play { position: fixed; inset: 0; background: #fff; overflow: hidden; }
+  .frame {
+    position: absolute; color: #fff; overflow: hidden; border-radius: 28px; background: #222;
+    top: max(12px, env(safe-area-inset-top)); bottom: max(12px, env(safe-area-inset-bottom));
+    left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right));
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
   }
-  .bar span { background: rgba(0,0,0,.14); border-radius: 50px; padding: 2px 14px; }
-  .bar .time.low { background: #fff; color: var(--danger); }
-  .stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-           padding: 0 calc(20px + env(safe-area-inset-right)) 0 calc(20px + env(safe-area-inset-left)); text-align: center; }
-  #word { font-size: 18vh; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
-  #wordEn { font-size: 7vh; margin-top: 2vh; color: rgba(255,255,255,.78); white-space: nowrap; }
-  .tapguide { display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,.7);
-              padding: 0 calc(20px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left)); }
-  #flash { position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
-           font-size: 20vh; font-weight: 800; color: #fff; }
-  #flash.ok { display: flex; background: var(--ok); }
-  #flash.pass { display: flex; background: var(--pass); }
-  #flash.cd { display: flex; background: inherit; font-size: 40vh; }
-  #flash.end { display: flex; background: var(--danger); }
-  #rotate { position: absolute; inset: 0; display: none; background: var(--deep); color: #fff;
+  #cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: none; }
+  #cam.on { display: block; }
+  .tint { position: absolute; inset: 0; background: var(--deck, #3c6db0); }
+  #cam.on + .tint { opacity: .8; }
+  .tint.ok { background: #1fa356; } .tint.pass { background: #e8862a; } .tint.end { background: #d3312c; }
+  .layer { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+           padding: 0 4vw; text-shadow: 0 2px 6px rgba(0,0,0,.18); }
+  #word { font-size: 20vh; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+  #wordEn { font-size: 7vh; color: rgba(255,255,255,.8); white-space: nowrap; margin-top: 1vh; }
+  #big { font-size: 22vh; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; display: none; }
+  #time { font-size: 11vh; font-weight: 600; margin-top: 3vh; font-variant-numeric: tabular-nums; }
+  #time.low { color: #ffe14d; }
+  #rec { position: absolute; top: 14px; right: 18px; font-size: 13px; font-weight: 700; letter-spacing: .08em;
+         color: #fff; background: rgba(211,49,44,.9); border-radius: 50px; padding: 2px 10px; display: none; text-shadow: none; }
+  #rec.on { display: block; }
+  .tapguide { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: space-between;
+              padding: 0 22px; font-size: 12px; color: rgba(255,255,255,.6); text-shadow: none; }
+  #placeTip { position: absolute; bottom: 14px; left: 0; right: 0; font-size: 15px; color: rgba(255,255,255,.75); text-shadow: none; }
+  /* 단계별로 보이는 것 */
+  #play[data-phase=place] #word, #play[data-phase=place] #wordEn, #play[data-phase=place] #time,
+  #play[data-phase=count] #word, #play[data-phase=count] #wordEn, #play[data-phase=count] #time,
+  #play[data-phase=end] #word, #play[data-phase=end] #wordEn, #play[data-phase=end] #time,
+  #play[data-phase=flash] #word, #play[data-phase=flash] #wordEn { display: none; }
+  #play[data-phase=place] #big, #play[data-phase=count] #big, #play[data-phase=end] #big, #play[data-phase=flash] #big { display: block; }
+  #play[data-phase=count] #big { font-size: 40vh; }
+  #play:not([data-phase=place]) #placeTip, #play:not([data-phase=live]) .tapguide { display: none; }
+  @keyframes pop { from { transform: scale(.85); } to { transform: scale(1); } }
+  #big.pop { animation: pop .18s ease-out; }
+  #rotate { position: absolute; inset: 0; display: none; background: var(--deep); color: #fff; z-index: 5;
             align-items: center; justify-content: center; text-align: center; font-size: 24px; font-weight: 600; padding: 30px; }
   @media (orientation: portrait) { #play.on #rotate { display: flex; } }
+  .video { background: #fff; border-radius: 12px; box-shadow: var(--shadow); padding: 16px; margin: 0 0 20px; }
+  .video video { width: 100%; max-height: 50vh; border-radius: 8px; background: #000; }
+  .video .row { justify-content: center; margin: 10px 0 0; }
 
   /* 결과 화면 */
   #result .wrap { text-align: center; }
@@ -176,6 +194,7 @@
   <div class="grid" id="decks"></div>
   <div class="opts">
     <label><input type="checkbox" id="flip"> 정답·패스 방향 바꾸기</label>
+    <label><input type="checkbox" id="camOpt"> 카메라로 녹화하기 (끝나면 영상 저장)</label>
     아이폰은 제어 센터에서 <b>화면 세로 고정을 꺼야</b> 가로로 돌아가요.<br>
     Safari·Chrome 공유 버튼 → <b>홈 화면에 추가</b>하면 전체 화면으로 할 수 있어요.
   </div>
@@ -213,7 +232,7 @@
 <div id="ready" class="screen"><div class="wrap">
   <div class="big-emo" id="rdEmo"></div>
   <h1 id="rdName"></h1>
-  <p class="sub">폰을 <b>가로</b>로 들고 <b>화면이 가족 쪽</b>을 보게 이마에 대요.</p>
+  <p class="sub"><b>시작</b>을 누르고 폰을 <b>가로</b>로 <b>화면이 가족 쪽</b>을 보게 이마에 대면 자동으로 시작해요.</p>
   <div class="how">
     <div class="g"><b>⭕ 정답</b><span id="howOk"></span></div>
     <div class="o"><b>⏭ 패스</b><span id="howPass"></span></div>
@@ -226,11 +245,19 @@
 </div></div>
 
 <!-- 게임 화면 -->
-<div id="play" class="screen">
-  <div class="bar"><span id="score">⭕ 0</span><span class="time" id="time">60</span></div>
-  <div class="stage"><div id="word"></div><div id="wordEn"></div></div>
-  <div class="tapguide"><span>← 여기 누르면 패스</span><span>여기 누르면 정답 →</span></div>
-  <div id="flash"></div>
+<div id="play" class="screen" data-phase="place">
+  <div class="frame">
+    <video id="cam" playsinline muted autoplay></video>
+    <div class="tint" id="tint"></div>
+    <div class="layer">
+      <div id="big"></div>
+      <div id="word"></div><div id="wordEn"></div>
+      <div id="time">1:00</div>
+    </div>
+    <div id="rec">● REC</div>
+    <div id="placeTip"></div>
+    <div class="tapguide"><span>← 누르면 패스</span><span>누르면 정답 →</span></div>
+  </div>
   <div id="rotate">📱↻<br>폰을 가로로 돌려 주세요</div>
 </div>
 
@@ -242,6 +269,11 @@
   <div class="lists">
     <section class="okl"><h3>⭕ 맞힌 단어</h3><ul id="rsOk"></ul></section>
     <section class="passl"><h3>⏭ 패스한 단어</h3><ul id="rsPass"></ul></section>
+  </div>
+  <div class="video" id="rsVideo" hidden>
+    <video id="rsPlayer" playsinline controls></video>
+    <div class="row"><button class="pill" id="rsSave">🎥 영상 저장</button></div>
+    <p class="hint" id="rsVidMsg"></p>
   </div>
   <div class="row" style="justify-content:center">
     <button class="pill" id="rsAgain">한 판 더!</button>
@@ -307,6 +339,7 @@ function renderHome() {
   add.onclick = () => openEditor(null);
   g.appendChild(add);
   $('flip').checked = store.get('flip', false);
+  $('camOpt').checked = store.get('cam', true);
 }
 $('flip').onchange = e => store.set('flip', e.target.checked);
 
@@ -401,8 +434,22 @@ $('edDelete').onclick = () => {
 };
 
 // ---------- 소리 (진동 대신) ----------
-let actx = null;
-function unlockAudio() {
+// 아이폰 무음 모드에서도 들리게: 오디오 세션을 '재생'으로 바꾸고, 무음 <audio>를 계속 틀어 둔다
+let actx = null, silentEl = null;
+function silentWav() {
+  const n = 4000, b = new Uint8Array(44 + n), v = new DataView(b.buffer);
+  const put = (o, t) => { for (let i = 0; i < t.length; i++) b[o + i] = t.charCodeAt(i); };
+  put(0, 'RIFF'); v.setUint32(4, 36 + n, true); put(8, 'WAVE'); put(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+  put(36, 'data'); v.setUint32(40, n, true); b.fill(128, 44);
+  let str = ''; b.forEach(x => { str += String.fromCharCode(x); });
+  return 'data:audio/wav;base64,' + btoa(str);
+}
+function unlockAudio(withMic) {
+  try { if (navigator.audioSession) navigator.audioSession.type = withMic ? 'play-and-record' : 'playback'; } catch (e) {}
+  if (!silentEl) { silentEl = new Audio(silentWav()); silentEl.loop = true; silentEl.setAttribute('playsinline', ''); }
+  silentEl.play().catch(() => {});
   if (!actx) { const C = window.AudioContext || window.webkitAudioContext; if (C) actx = new C(); }
   if (actx && actx.state === 'suspended') actx.resume();
 }
@@ -431,15 +478,59 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && game && !wakeLock) lockScreen();
 });
 
+// ---------- 카메라 녹화 ----------
+let camStream = null, recorder = null, chunks = [], lastVideo = null;
+async function openCamera() {
+  if (!store.get('cam', true) || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
+  if (!camStream) {
+    const video = { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } };
+    try { camStream = await navigator.mediaDevices.getUserMedia({ video, audio: true }); }
+    catch (e) { try { camStream = await navigator.mediaDevices.getUserMedia({ video }); } catch (e2) { return false; } }
+  }
+  const v = $('cam'); v.srcObject = camStream; v.classList.add('on'); v.play().catch(() => {});
+  return true;
+}
+function closeCamera() {
+  if (recorder && recorder.state !== 'inactive') recorder.stop();
+  if (camStream) camStream.getTracks().forEach(t => t.stop());
+  camStream = null; $('cam').srcObject = null; $('cam').classList.remove('on');
+}
+function startRec() {
+  if (!camStream || !window.MediaRecorder) return;
+  const type = ['video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t));
+  chunks = [];
+  try { recorder = new MediaRecorder(camStream, type ? { mimeType: type } : undefined); } catch (e) { recorder = null; return; }
+  recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  recorder.start(1000);
+  $('rec').classList.add('on');
+}
+function stopRec() {
+  $('rec').classList.remove('on');
+  return new Promise(res => {
+    if (!recorder || recorder.state === 'inactive') { recorder = null; return res(null); }
+    const r = recorder;
+    r.onstop = () => { res(chunks.length ? new Blob(chunks, { type: r.mimeType || 'video/mp4' }) : null); };
+    r.stop(); recorder = null;
+  });
+}
+
 // ---------- 기울기 ----------
 // 화면이 하늘을 보면 +1, 세워져 있으면 0, 바닥을 보면 -1 (context-notes.md 참고)
-let tiltArmed = false;
+const PLACE_Z = 0.25, PLACE_MS = 700; // 이만큼 세운 채로 이 시간 동안 있으면 "이마에 댔다"로 봄
+let tiltArmed = false, gotTilt = false;
 window.addEventListener('deviceorientation', e => {
   if (e.beta == null || e.gamma == null) return;
+  gotTilt = true;
   const r = Math.PI / 180;
   onTilt(Math.cos(e.beta * r) * Math.cos(e.gamma * r));
 });
 function onTilt(z) {
+  if (game && game.phase === 'place') {
+    const now = performance.now();
+    if (Math.abs(z) < PLACE_Z) { game.placeSince = game.placeSince || now; if (now - game.placeSince > PLACE_MS) beginCountdown(); }
+    else game.placeSince = 0;
+    return;
+  }
   if (!game || !game.live) { tiltArmed = Math.abs(z) < TILT_OFF; return; }
   if (Math.abs(z) < TILT_OFF) { tiltArmed = true; return; }
   if (!tiltArmed || Math.abs(z) < TILT_ON) return;
@@ -468,14 +559,17 @@ function openReady(d) {
   show('ready');
 }
 $('rdBack').onclick = () => show('home');
-$('rdStart').onclick = async () => {
+async function prepareAndStart() {
   const permP = askTiltPermission(); // 터치 직후 바로 불러야 아이폰이 권한 창을 띄움
-  unlockAudio();
+  const wantCam = store.get('cam', true);
+  unlockAudio(wantCam);
   const ok = await permP;
-  if (!ok) $('rdMsg').textContent = '기울기 권한이 없어요. 화면 왼쪽(패스)·오른쪽(정답)을 눌러서 해요.';
+  const camOk = await openCamera();
+  unlockAudio(camOk && camStream.getAudioTracks().length > 0); // 카메라 권한 창 뒤에 소리 설정을 다시 맞춤
   lockScreen();
-  startGame(ok ? 0 : 1500);
-};
+  startGame(ok);
+}
+$('rdStart').onclick = prepareAndStart;
 
 // ---------- 게임 ----------
 let game = null;
@@ -489,49 +583,62 @@ function nextWord() {
   }
   return parseWord(o.list[o.pos++]);
 }
-function fitWord() {
-  const st = document.querySelector('.stage'), w = $('word'), en = $('wordEn');
-  w.style.fontSize = ''; en.style.fontSize = '';
-  const max = st.clientWidth - 10;
-  for (const el of [w, en]) {
+function fitText(els) {
+  const max = document.querySelector('.frame').clientWidth * 0.92;
+  for (const el of els) {
+    el.style.fontSize = '';
     let fs = parseFloat(getComputedStyle(el).fontSize);
     while (el.scrollWidth > max && fs > 16) { fs *= 0.92; el.style.fontSize = fs + 'px'; }
+  }
+}
+function setPhase(p, big, tint) {
+  $('play').dataset.phase = p;
+  $('tint').className = 'tint' + (tint ? ' ' + tint : '');
+  if (big != null) {
+    const b = $('big'); b.textContent = big;
+    b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+    fitText([b]);
   }
 }
 function showWord() {
   game.word = nextWord();
   $('word').textContent = game.word.ko;
   $('wordEn').textContent = game.word.en;
-  fitWord();
+  setPhase('live');
+  fitText([$('word'), $('wordEn')]);
 }
-function setFlash(cls, text) {
-  const f = $('flash'); f.className = cls; f.textContent = text;
+function fmt(sec) { return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
+function startGame(tiltOk) {
+  game = { phase: 'place', live: false, ok: [], pass: [], end: 0, word: null, timer: null, placeSince: 0 };
+  $('play').style.setProperty('--deck', deck.color);
+  $('time').textContent = fmt(seconds); $('time').classList.remove('low');
+  setPhase('place', '이마에 대 주세요');
+  $('placeTip').textContent = tiltOk ? '화면이 가족 쪽을 보게 세우면 시작해요 · 눌러도 시작' : '화면을 누르면 시작해요';
+  show('play');
+  fitText([$('big')]);
+  // 기울기 신호가 안 오면 누르는 방법을 알려 줌
+  setTimeout(() => { if (game && game.phase === 'place' && !gotTilt) $('placeTip').textContent = '화면을 누르면 시작해요'; }, 1500);
 }
-function startGame(delay) {
-  game = { live: false, ok: [], pass: [], end: 0, word: null, timer: null };
-  $('play').style.background = deck.color;
-  $('score').textContent = '⭕ 0';
-  $('time').textContent = seconds; $('time').classList.remove('low');
-  $('word').textContent = ''; $('wordEn').textContent = '';
-  setTimeout(() => {
-    show('play');
-    let n = 3;
-    const step = () => {
-      if (!game) return;
-      if (n > 0) { setFlash('cd', n); sfx.tick(); n--; setTimeout(step, 900); return; }
-      setFlash('', ''); sfx.go();
-      showWord();
-      game.live = true;
-      game.end = performance.now() + seconds * 1000;
-      game.timer = setInterval(tickClock, 200);
-    };
-    step();
-  }, delay);
+function beginCountdown() {
+  if (!game || game.phase !== 'place') return;
+  game.phase = 'count';
+  startRec();
+  let n = 3;
+  const step = () => {
+    if (!game) return;
+    if (n > 0) { setPhase('count', n); sfx.tick(); n--; setTimeout(step, 900); return; }
+    sfx.go();
+    game.phase = 'live'; game.live = true;
+    game.end = performance.now() + seconds * 1000;
+    showWord();
+    game.timer = setInterval(tickClock, 200);
+  };
+  step();
 }
 let lastSec = 0;
 function tickClock() {
   const left = Math.max(0, Math.ceil((game.end - performance.now()) / 1000));
-  $('time').textContent = left;
+  $('time').textContent = fmt(left);
   $('time').classList.toggle('low', left <= 10);
   if (left !== lastSec && left <= 5 && left > 0) sfx.tick();
   lastSec = left;
@@ -541,24 +648,25 @@ function answer(correct) {
   if (!game || !game.live || game.busy) return;
   game.busy = true;
   (correct ? game.ok : game.pass).push(game.word);
-  $('score').textContent = '⭕ ' + game.ok.length;
-  if (correct) { sfx.ok(); setFlash('ok', '정답! ⭕'); } else { sfx.pass(); setFlash('pass', '패스 ⏭'); }
+  if (correct) { sfx.ok(); setPhase('flash', '정답!', 'ok'); } else { sfx.pass(); setPhase('flash', '패스', 'pass'); }
   setTimeout(() => {
     if (!game || !game.live) return;
-    setFlash('', ''); showWord(); game.busy = false;
-  }, 700);
+    showWord(); game.busy = false;
+  }, 800);
 }
-function finish() {
+async function finish() {
   clearInterval(game.timer);
-  game.live = false;
-  sfx.end(); setFlash('end', '시간 끝! ⏰');
+  game.live = false; game.phase = 'end';
+  sfx.end(); setPhase('end', '시간 끝!', 'end');
   unlockScreen();
   const g = game;
-  setTimeout(() => { setFlash('', ''); showResult(g); }, 1500);
+  const [blob] = await Promise.all([stopRec(), new Promise(r => setTimeout(r, 1800))]);
+  showResult(g, blob);
 }
 $('play').addEventListener('pointerdown', e => {
-  if (!game || !game.live) return;
-  answer(e.clientX > window.innerWidth / 2);
+  if (!game) return;
+  if (game.phase === 'place') { beginCountdown(); return; }
+  if (game.live) answer(e.clientX > window.innerWidth / 2);
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'ArrowDown') answer(true);
@@ -566,7 +674,7 @@ document.addEventListener('keydown', e => {
 });
 
 // ---------- 결과 ----------
-function showResult(g) {
+function showResult(g, blob) {
   const n = g.ok.length;
   $('rsEmo').textContent = n >= 10 ? '🏆' : n >= 5 ? '🎉' : '👏';
   $('rsScore').textContent = n + '개 맞혔어요!';
@@ -574,17 +682,30 @@ function showResult(g) {
   const li = w => `<li>${esc(w.ko)}${w.en ? `<small>${esc(w.en)}</small>` : ''}</li>`;
   $('rsOk').innerHTML = g.ok.length ? g.ok.map(li).join('') : '<span class="empty">다음엔 맞힐 수 있어요!</span>';
   $('rsPass').innerHTML = g.pass.length ? g.pass.map(li).join('') : '<span class="empty">패스 없음! 대단해요</span>';
+  if (lastVideo) URL.revokeObjectURL(lastVideo.url);
+  lastVideo = blob ? { blob, url: URL.createObjectURL(blob) } : null;
+  $('rsVideo').hidden = !lastVideo;
+  if (lastVideo) { $('rsPlayer').src = lastVideo.url; $('rsVidMsg').textContent = ''; }
   game = null;
   show('result');
 }
-$('rsAgain').onclick = async () => {
-  const permP = askTiltPermission();
-  unlockAudio();
-  const ok = await permP;
-  lockScreen();
-  startGame(ok ? 0 : 1500);
+$('rsSave').onclick = async () => {
+  if (!lastVideo) return;
+  const t = lastVideo.blob.type, ext = t.includes('mp4') ? 'mp4' : 'webm';
+  const d = new Date(), pad = x => String(x).padStart(2, '0');
+  const name = `이마에뭐게_${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}.${ext}`;
+  const file = new File([lastVideo.blob], name, { type: t });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); $('rsVidMsg').textContent = ''; return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a'); a.href = lastVideo.url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  $('rsVidMsg').textContent = '저장이 안 되면 영상을 길게 눌러 저장해 주세요.';
 };
-$('rsHome').onclick = () => { renderHome(); show('home'); };
+$('rsAgain').onclick = prepareAndStart;
+$('rsHome').onclick = () => { closeCamera(); renderHome(); show('home'); };
+$('camOpt').onchange = e => { store.set('cam', e.target.checked); if (!e.target.checked) closeCamera(); };
 
 renderHome();
 </script>
