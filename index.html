@@ -51,6 +51,7 @@
   .tabs { display: flex; gap: 4px; background: #fff; border-radius: 50px; padding: 4px; box-shadow: var(--shadow); margin-top: 20px; }
   .tabs button { flex: 1; min-height: 44px; border-radius: 50px; font-size: 16px; font-weight: 600; color: var(--soft); }
   .tabs button.on { background: var(--accent); color: #fff; }
+  .opts select { font: inherit; font-size: 15px; padding: 6px 10px; border-radius: 8px; border: 1px solid #d6dbde; background: #fff; color: var(--ink); }
   .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .12em; color: var(--soft); text-transform: uppercase; margin: 24px 0 8px; }
   .pill {
     min-height: 44px; border-radius: 50px; padding: 10px 22px; font-size: 16px; font-weight: 600;
@@ -209,6 +210,7 @@
   <div class="opts">
     <label><input type="checkbox" id="flip"> 정답·패스 방향 바꾸기</label>
     <label><input type="checkbox" id="camOpt"> 카메라로 녹화하기 (끝나면 영상 저장)</label>
+    <label>🎥 영상 크기 <select id="vidSize"><option value="normal">보통 (선명)</option><option value="small">작게 (파일이 작음)</option></select></label>
     <label><input type="checkbox" id="voiceOpt"> 말로 정답·패스 (아이폰은 Safari에서만 돼요)</label>
     아이폰은 제어 센터에서 <b>화면 세로 고정을 꺼야</b> 가로로 돌아가요.<br>
     Safari·Chrome 공유 버튼 → <b>홈 화면에 추가</b>하면 전체 화면으로 할 수 있어요.
@@ -361,6 +363,7 @@ function renderHome() {
   $('flip').checked = store.get('flip', false);
   $('camOpt').checked = store.get('cam', true);
   $('voiceOpt').checked = store.get('voice', true);
+  $('vidSize').value = store.get('vidSize', 'normal');
 }
 $('tabs').querySelectorAll('button').forEach(b => { b.onclick = () => { store.set('tab', b.dataset.tab); renderHome(); }; });
 $('flip').onchange = e => store.set('flip', e.target.checked);
@@ -505,7 +508,8 @@ let camStream = null, recorder = null, chunks = [], lastVideo = null;
 async function openCamera() {
   if (!store.get('cam', true) || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
   if (!camStream) {
-    const video = { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } };
+    const small = store.get('vidSize', 'normal') === 'small';
+    const video = { facingMode: 'user', width: { ideal: small ? 640 : 1280 }, height: { ideal: small ? 360 : 720 } };
     try { camStream = await navigator.mediaDevices.getUserMedia({ video, audio: true }); }
     catch (e) { try { camStream = await navigator.mediaDevices.getUserMedia({ video }); } catch (e2) { return false; } }
   }
@@ -521,7 +525,11 @@ function startRec() {
   if (!camStream || !window.MediaRecorder) return;
   const type = ['video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t));
   chunks = [];
-  try { recorder = new MediaRecorder(camStream, type ? { mimeType: type } : undefined); } catch (e) { recorder = null; return; }
+  // 작게: 640×360, 영상 0.6Mbps (1분에 약 5MB) / 보통: 1280×720, 2.5Mbps (1분에 약 19MB)
+  const small = store.get('vidSize', 'normal') === 'small';
+  const opts = { videoBitsPerSecond: small ? 600000 : 2500000, audioBitsPerSecond: small ? 64000 : 128000 };
+  if (type) opts.mimeType = type;
+  try { recorder = new MediaRecorder(camStream, opts); } catch (e) { recorder = null; return; }
   recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
   recorder.start(1000);
   $('rec').classList.add('on');
@@ -786,6 +794,7 @@ $('rsSave').onclick = async () => {
 $('rsAgain').onclick = prepareAndStart;
 $('rsHome').onclick = () => { closeCamera(); renderHome(); show('home'); };
 $('voiceOpt').onchange = e => { store.set('voice', e.target.checked); if (!e.target.checked) stopListening(); };
+$('vidSize').onchange = e => { store.set('vidSize', e.target.value); closeCamera(); }; // 다음 판에 새 크기로 카메라를 다시 엶
 $('camOpt').onchange = e => { store.set('cam', e.target.checked); if (!e.target.checked) closeCamera(); };
 
 renderHome();
