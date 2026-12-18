@@ -48,6 +48,9 @@
              calc(24px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
   }
   h1 { font-size: 28px; font-weight: 700; color: var(--green); margin: 8px 0 4px; letter-spacing: -0.02em; line-height: 1.25; }
+  .tabs { display: flex; gap: 4px; background: #fff; border-radius: 50px; padding: 4px; box-shadow: var(--shadow); margin-top: 20px; }
+  .tabs button { flex: 1; min-height: 44px; border-radius: 50px; font-size: 16px; font-weight: 600; color: var(--soft); }
+  .tabs button.on { background: var(--accent); color: #fff; }
   .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .12em; color: var(--soft); text-transform: uppercase; margin: 24px 0 8px; }
   .pill {
     min-height: 44px; border-radius: 50px; padding: 10px 22px; font-size: 16px; font-weight: 600;
@@ -195,6 +198,10 @@
   <p class="sub">폰을 이마에 대고, 가족이 설명하는 단어를 맞혀 봐요.</p>
 </div></header>
 <div class="wrap">
+  <div class="tabs" id="tabs">
+    <button data-tab="kids">🧒 초등학생</button>
+    <button data-tab="adult">🧑 고등학생 이상</button>
+  </div>
   <div class="eyebrow">한 판 시간</div>
   <div class="row" id="times"></div>
   <div class="eyebrow">덱 고르기</div>
@@ -292,6 +299,7 @@
 </div></div>
 
 <script src="decks.js"></script>
+<script src="decks-adult.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const TIMES = [60, 90, 120];
@@ -328,7 +336,9 @@ function renderHome() {
   });
   const g = $('decks');
   g.innerHTML = '';
-  const all = DECKS.concat(customDecks.map(d => ({ ...d, emoji: '🏠', color: '#2a8c96', en: 'Family', custom: true })));
+  const tab = store.get('tab', 'kids');
+  $('tabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  const all = DECKS.filter(d => (d.tab || 'kids') === tab).concat(customDecks.map(d => ({ ...d, emoji: '🏠', color: '#2a8c96', en: 'Family', custom: true })));
   all.forEach(d => {
     const b = document.createElement('button');
     b.className = 'deck';
@@ -352,6 +362,7 @@ function renderHome() {
   $('camOpt').checked = store.get('cam', true);
   $('voiceOpt').checked = store.get('voice', true);
 }
+$('tabs').querySelectorAll('button').forEach(b => { b.onclick = () => { store.set('tab', b.dataset.tab); renderHome(); }; });
 $('flip').onchange = e => store.set('flip', e.target.checked);
 
 // ---------- 가족 덱 편집 ----------
