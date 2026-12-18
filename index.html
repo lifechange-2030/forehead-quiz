@@ -647,6 +647,7 @@ $('rdBack').onclick = () => show('home');
 async function prepareAndStart() {
   const permP = askTiltPermission(); // 터치 직후 바로 불러야 아이폰이 권한 창을 띄움
   startListening();
+  $('rsPlayer').pause(); $('rsVideo').hidden = true; // 보던 영상이 게임 소리와 겹치지 않게 닫음
   const wantCam = store.get('cam', true);
   unlockAudio(wantCam);
   const ok = await permP;
